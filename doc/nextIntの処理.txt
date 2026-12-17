@@ -1,0 +1,39 @@
+次のようなコードをもとに考える。
+
+```
+ 1	public static void main(String[] args) {
+ 2		int num = 0;
+ 3		Scanner scan = new Scanner(System.in);
+ 4		while (true) {
+ 5			System.out.print("数字を入力 > ");
+ 6			try {
+ 7				num = scan.nextInt();
+ 8				break;
+ 9			} catch (InputMismatchException e) {
+10				System.out.println("数字ではない");
+11			}
+12		}
+13		System.out.println("数字は" + num);
+14	}
+```
+
+7行めでは、nextInt()は、入力された文字と改行を別々に受け取る。
+かりに、「a (改行)」と入力された場合、num には　"a" が格納され、
+"改行" は scanインスタンスのバッファに残る。
+
+numの中の"a"が検査され、数字に変換できないので、例外がスローされる。
+このとき、scanインスタンスの中には"改行"が残っている。
+
+この状態のまま、4行めの while が実行される。
+7行めでは、何も入力せずに 改行キーを押したことと同じになり、
+依然として、scanインスタンスには "改行" が残ったままである。
+
+結局、何も入力せず、改行キーが押された状態がずっと続くことになる。
+
+これを解決するには、10行めのあとに
+```
+scan.nextLine()
+```
+として、scanインスタンスから "改行" を取り出す必要がある。
+
+scan.nextLine() を使うほうが安定する。
