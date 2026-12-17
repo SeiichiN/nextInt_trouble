@@ -1,0 +1,2 @@
+# nextInt_trouble
+ScannerのnextIntメソッドの問題点
